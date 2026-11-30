@@ -43,7 +43,7 @@ func IsOK() (bool, error) {
 		prt = value
 	}
 
-	client, err := connectMongo(ctx, hst)
+	client, err := connectMongo(ctx, hst, prt)
 	if err != nil {
 		return false, err
 	}
