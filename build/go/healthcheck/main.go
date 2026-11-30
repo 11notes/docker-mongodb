@@ -11,8 +11,11 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-func connectMongo(ctx context.Context) (*mongo.Client, error) {
-	clientOptions := options.Client().ApplyURI("mongodb://localhost:27017")
+const HOST string = "MONGODB_HOST"
+const PORT string = "MONGODB_PORT"
+
+func connectMongo(ctx context.Context, hst string, prt string) (*mongo.Client, error) {
+	clientOptions := options.Client().ApplyURI("mongodb://" + hst + ":" + prt)
 	client, err := mongo.Connect(ctx, clientOptions)
 	if err != nil {
 		return nil, err
@@ -29,7 +32,18 @@ func IsOK() (bool, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 
-	client, err := connectMongo(ctx)
+	hst := "localhost"
+	prt := "27017"
+
+	if value, ok := os.LookupEnv(HOST); ok {
+		hst = value
+	}
+
+	if value, ok := os.LookupEnv(PORT); ok {
+		prt = value
+	}
+
+	client, err := connectMongo(ctx, hst)
 	if err != nil {
 		return false, err
 	}
