@@ -4,7 +4,7 @@
   "name": "mongodb",
   "root": "/mongodb",
   "semver": {
-    "version": "9.0.8"
+    "version": "9.0.9"
   },
   "readme": {
     "description": "run mongodb rootless and distroless",

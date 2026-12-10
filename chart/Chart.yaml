@@ -2,8 +2,8 @@ apiVersion: v2
 name: mongodb
 description: run mongodb rootless and distroless on k8s
 type: application
-version: 0.0.3
-appVersion: 9.0.8
+version: 0.0.4
+appVersion: 9.0.9
 home: https://github.com/11notes/docker-mongodb
 sources:
   - https://github.com/11notes/docker-mongodb
